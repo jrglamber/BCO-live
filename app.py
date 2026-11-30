@@ -7431,7 +7431,7 @@ def capture_ai_regime_snapshot(raw_signal_id, payload):
                       AND api_eligible=1
                       AND trigger_reason LIKE ?
                     ORDER BY raw_signal_id DESC LIMIT 1
-                """, ("%SHORT_RESEARCH_%", int(raw_signal_id))).fetchone()
+                """, (int(raw_signal_id), "%SHORT_RESEARCH_%")).fetchone()
                 allow_short_state_call = True
                 if last_short_call and AI_SHADOW_SHORT_STATE_MIN_CALL_GAP_HOURS > 0:
                     last_dt = _bco_parse_aware_utc(last_short_call["created_at_utc"])
