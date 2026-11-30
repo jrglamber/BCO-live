@@ -10187,6 +10187,17 @@ def _bco_standard_broker_html():
         for c in ready.get("checks") or []
     )
 
+    pre_live_archive_html = ""
+    if pre_live_archive:
+        pre_live_archive_html = (
+            '<div class="section-note small"><strong>Pre-Live Demo Archive.</strong> Archived '
+            + esc(pre_live_archive.get("archived_at_utc"))
+            + " · realised " + _money(pre_live_archive.get("demo_realized_pnl_gbp"))
+            + " · " + _fmt_metric(pre_live_archive.get("demo_realized_R"), "R")
+            + " · " + str(int(pre_live_archive.get("demo_trade_count") or 0))
+            + " closed trades. Historical rows remain in research/exports.</div>"
+        )
+
     return f"""
       <div class="section-note {'warn' if OANDA_ENV!='live' else 'neg'}">
         <strong>{'LIVE' if OANDA_ENV=='live' else 'DEMO / PRACTICE'} BROKER LANE.</strong>
@@ -10215,7 +10226,7 @@ def _bco_standard_broker_html():
         in BCO broker open P&amp;L across the period, so a basket spanning a week/month boundary is not
         misrepresented just because trades remain open. Shared-account/foreign-strategy P&amp;L is excluded.
       </div>
-      {f"""<div class="section-note small"><strong>Pre-Live Demo Archive.</strong> Archived {esc(pre_live_archive.get('archived_at_utc'))} · realised {_money(pre_live_archive.get('demo_realized_pnl_gbp'))} · {_fmt_metric(pre_live_archive.get('demo_realized_R'),'R')} · {int(pre_live_archive.get('demo_trade_count') or 0)} closed trades. Historical rows remain in research/exports.</div>""" if pre_live_archive else ""}
+      {pre_live_archive_html}
       <div class="metric-grid">
         <div class="mini-card"><div class="k">This Week — Economic</div><div class="v {_pnl_class(perf_week.get('economic_pnl_gbp'))}">{_perf_economic_text(perf_week)}</div><div class="small">Realised {_money(perf_week.get('realized_pnl_gbp'))} · {_fmt_metric(perf_week.get('realized_R'),'R')} · {int(perf_week.get('trade_count') or 0)} closes</div></div>
         <div class="mini-card"><div class="k">This Month — Economic</div><div class="v {_pnl_class(perf_month.get('economic_pnl_gbp'))}">{_perf_economic_text(perf_month)}</div><div class="small">Realised {_money(perf_month.get('realized_pnl_gbp'))} · {_fmt_metric(perf_month.get('realized_R'),'R')} · {int(perf_month.get('trade_count') or 0)} closes</div></div>
